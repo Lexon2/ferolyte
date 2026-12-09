@@ -5,7 +5,7 @@ import type { EntityFilters } from '../../server-entity/interfaces/filters';
 import type { PartialEntityEventTrigger } from '../../server-entity/interfaces/trigger';
 import type { MinMaxRange } from '../../server-entity/types/min-max-range';
 import type { LooseString } from '@ferolyte/common/types/core/loose-string';
-import type { Enum6c6496, Enum3db897, Enumcaa25b, Enum614ad8, Enumcd2873, Enum23f7ae } from './shared';
+import type { Enum6c6496, Enume60e78, Enumcaa25b, Enum0d259a, Enumfad60a, Enum23f7ae } from './shared';
 
 /**
  * Specifies the initial value of a specific attribute for an entity when spawned.
@@ -1073,7 +1073,7 @@ export interface AttackComponent {
    * Identifier of the status ailment to apply to an entity attacked by this entity's melee attack.
    * @minecraft effect_name
    */
-  effectName?: Enum3db897;
+  effectName?: Enume60e78;
   /**
    * Duration in seconds of the status ailment applied to the damaged entity.
    * @minecraft effect_duration
@@ -2105,7 +2105,7 @@ export interface BuoyantComponent {
   /**
    * Base buoyancy used to calculate how much will a mob float.
    * @default 1
-   * @deprecated not in the official Mojang schemas (1.21.80–1.26.60); no proof that the game rejects it.
+   * @deprecated not in the official Mojang schemas (1.21.80–1.26.70); no proof that the game rejects it.
    * @minecraft buoyancy
    */
   buoyancy?: number;
@@ -2199,6 +2199,13 @@ export interface CannotBeAttackedComponent extends StateObject {}
  * @minecraft minecraft:can_power_jump
  */
 export interface CanPowerJumpComponent extends StateObject {}
+
+/**
+ * Defines whether a mob can stand on brittle ice without it cracking.
+ * Free-form component (the official Mojang schema has a body without properties): keys are written as is.
+ * @minecraft minecraft:can_stand_on_brittle_ice
+ */
+export type CanStandOnBrittleIceComponent = Record<string, unknown>;
 
 /**
  * Defines whether an entity can stand on powder snow without sinking
@@ -4150,7 +4157,7 @@ export interface HealableComponent {
        * Effect name.
        * @minecraft name
        */
-      name?: Enum3db897;
+      name?: Enume60e78;
       /**
        * The duration of the effect.
        * @minecraft duration
@@ -4174,7 +4181,7 @@ export interface HealableComponent {
        * Effect name.
        * @minecraft name
        */
-      name?: Enum3db897;
+      name?: Enume60e78;
       /**
        * The duration of the effect.
        * @minecraft duration
@@ -4197,7 +4204,7 @@ export interface HealableComponent {
   })[];
   /**
    * Not documented in the schemas, used by vanilla.
-   * @deprecated not in the official Mojang schemas (1.21.80–1.26.60); no proof that the game rejects it.
+   * @deprecated not in the official Mojang schemas (1.21.80–1.26.70); no proof that the game rejects it.
    * @minecraft chance
    */
   chance?: number;
@@ -5388,7 +5395,7 @@ export interface MobEffectComponent {
    * The mob effect that is applied to entities that enter this entities effect range.
    * @minecraft mob_effect
    */
-  mobEffect?: Enum3db897;
+  mobEffect?: Enume60e78;
 }
 
 /**
@@ -5400,7 +5407,7 @@ export interface MobEffectImmunityComponent {
    * List of names of effects the entity is immune to.
    * @minecraft mob_effects
    */
-  mobEffects?: Enum3db897[];
+  mobEffects?: Enume60e78[];
 }
 
 /**
@@ -7449,6 +7456,19 @@ export interface ProjectileComponent {
        * @minecraft set_last_hurt_requires_damage
        */
       setLastHurtRequiresDamage?: boolean;
+      /**
+       * If `true`, scales impact damage with the world's difficulty. Format 1.26.70: damage dealt to players by mob-fired projectiles scales with difficulty unless this is `false` (older formats do not scale it).
+       * @default true
+       * Introduced in format version 1.26.70 (older versions may reject it).
+       * @minecraft scale_damage_with_difficulty
+       */
+      scaleDamageWithDifficulty?: boolean;
+      /**
+       * A localization key to use as the death message when the impact damage kills an entity (`%1$s` victim, `%2$s` owner). If omitted, the default death message for projectiles is used.
+       * Introduced in format version 1.26.70 (older versions may reject it).
+       * @minecraft death_message_override
+       */
+      deathMessageOverride?: string;
     };
     /**
      * Applies one or more mob effects to the entity hit.
@@ -7531,7 +7551,7 @@ export interface ProjectileComponent {
        * Particle Type
        * @minecraft particle_type
        */
-      particleType?: Enum614ad8;
+      particleType?: Enum0d259a;
       /**
        * Map from item identifier to a filter group, used to select an item icon for `iconcrack`-style particles based on context (e.g. the projectile's owner).
        * @minecraft particle_item_name
@@ -7566,7 +7586,7 @@ export interface ProjectileComponent {
        * @default "mobspellambient"
        * @minecraft particle
        */
-      particle?: Enum614ad8;
+      particle?: Enum0d259a;
       /**
        * Aux value of the potion whose effects the cloud applies. When `-1`, the potion is taken from the projectile entity itself.
        * @default -1
@@ -7683,7 +7703,7 @@ export interface ProjectileComponent {
    * @default "iconcrack"
    * @minecraft particle
    */
-  particle?: Enum614ad8;
+  particle?: Enum0d259a;
   /**
    * Default potion aux value associated with the projectile. Normally set programmatically by potion items; rarely useful at authoring time. A value matching the water potion is required for the `douse_fire` on-hit subcomponent to extinguish fires.
    * @default -1
@@ -7760,7 +7780,7 @@ export interface ProjectileComponent {
    * Deprecated since 1.26.50.
    * @integer Whole number only (fractions are rejected by the build).
    * @deprecated
-   * @deprecated not in the official Mojang schemas (1.21.80–1.26.60); no proof that the game rejects it.
+   * @deprecated not in the official Mojang schemas (1.21.80–1.26.70); no proof that the game rejects it.
    * @minecraft owner_launch_immunity_ticks
    */
   ownerLaunchImmunityTicks?: number;
@@ -8878,7 +8898,7 @@ export interface SpellEffectsComponent {
    * List of effects to add to this entity after adding this component.
    * @minecraft add_effects
    */
-  addEffects?: (Enum3db897 | {
+  addEffects?: (Enume60e78 | {
     /**
      * The level of the effect, same as used in the /effect command (0 for level I, 1 for level II, etc). Defaults to 0. NOTE: Values can be negative but its not an intentional feature
      * @default 0
@@ -8906,7 +8926,7 @@ export interface SpellEffectsComponent {
      * The string identifier of the status effect to add. These are the same as used in the /effect command.
      * @minecraft effect
      */
-    effect?: Enum3db897;
+    effect?: Enume60e78;
     /**
      * Boolean value. When set to true, the effect will be visible to the player. Defaults to true.
      * @minecraft visible
@@ -9430,6 +9450,48 @@ export interface TeleportComponent {
    * @minecraft projectile_filter
    */
   projectileFilter?: EntityFilters;
+  /**
+   * If set to true, the entity can teleport into blocks that contain liquids, such as water.
+   * @default false
+   * Introduced in format version 1.26.70 (older versions may reject it).
+   * @minecraft can_teleport_into_liquid
+   */
+  canTeleportIntoLiquid?: boolean;
+  /**
+   * The level sound event which is played after a successful teleportation. Entities without a sound bound to this event play the default teleport sound.
+   * @default "teleport"
+   * Introduced in format version 1.26.70 (older versions may reject it).
+   * @minecraft on_teleport_sound
+   */
+  onTeleportSound?: Enumfad60a;
+  /**
+   * The minimum and maximum distance the entity can teleport toward the target. Negative values teleport away from the target. Values need to be between -32 and 32.
+   * Introduced in format version 1.26.70 (older versions may reject it).
+   * @minecraft target_teleport_distance
+   */
+  targetTeleportDistance?: MinMaxRange;
+  /**
+   * The maximum random offset, on each axis and in either direction, added to the teleport directional vector. The y offset is rounded down to whole blocks. Values need to be between 0 and 32.
+   * Introduced in format version 1.26.70 (older versions may reject it).
+   * @minecraft target_teleport_offset
+   */
+  targetTeleportOffset?: number[] | {
+    /**
+     * @default 0
+     * @minecraft x
+     */
+    x?: number;
+    /**
+     * @default 0
+     * @minecraft y
+     */
+    y?: number;
+    /**
+     * @default 0
+     * @minecraft z
+     */
+    z?: number;
+  };
 }
 
 /**
@@ -9559,6 +9621,7 @@ export interface TrailComponent {
   blockType?: string;
   /**
    * A list of blocks that can be replaced by the trail block.
+   * @deprecated Not in the schemas since 1.26.70. Not written when the format version is 1.26.70 or newer.
    * @minecraft replaceable_blocks
    */
   replaceableBlocks?: (string | {
@@ -9579,25 +9642,185 @@ export interface TrailComponent {
    * The radius of the horizontal square of blocks placed by the trail, centered on spawn_offset.
    * @default -1
    * @integer Whole number only (fractions are rejected by the build).
+   * @deprecated Not in the schemas since 1.26.70. Not written when the format version is 1.26.70 or newer.
    * @minecraft radius
    */
   radius?: number;
   /**
    * When true, replaces blocks matching replaceable_blocks even when normal block placement rules would prevent placement.
    * @default false
+   * @deprecated Not in the schemas since 1.26.70. Not written when the format version is 1.26.70 or newer.
    * @minecraft force_replace_matched_blocks
    */
   forceReplaceMatchedBlocks?: boolean;
   /**
    * One or more conditions that must be met in order to cause the chosen block type to spawn.
+   * @deprecated Not in the schemas since 1.26.70. Not written when the format version is 1.26.70 or newer.
    * @minecraft spawn_filter
    */
   spawnFilter?: EntityFilters;
   /**
    * The distance from the entities current position to spawn the block. Capped at up to 16 blocks away. The X value is left/right(-/+), the Z value is backward/forward(-/+), the Y value is below/above(-/+).
+   * @deprecated Not in the schemas since 1.26.70. Not written when the format version is 1.26.70 or newer.
    * @minecraft spawn_offset
    */
   spawnOffset?: [number, number, number];
+  /**
+   * Maximum horizontal distance from the center at which blocks can be placed.
+   * @default 0
+   * @integer Whole number only (fractions are rejected by the build).
+   * Introduced in format version 1.26.70 (older versions may reject it).
+   * @minecraft extent
+   */
+  extent?: number;
+  /**
+   * Offset from the entity's position used to determine where trail blocks are placed and placement checks are applied, capped at 16 blocks away. X and Z are relative to the entity's orientation and rotate to its nearest cardinal facing; Y is a vertical offset.
+   * Introduced in format version 1.26.70 (older versions may reject it).
+   * @minecraft offset
+   */
+  offset?: number[] | {
+    /**
+     * @default 0
+     * @minecraft x
+     */
+    x?: number;
+    /**
+     * @default 0
+     * @minecraft y
+     */
+    y?: number;
+    /**
+     * @default 0
+     * @minecraft z
+     */
+    z?: number;
+  };
+  /**
+   * When true, trail blocks are only placed on ticks where the bottom of the entity moves into a different block position, or where the entity lands (goes from airborne to grounded). Standing still or moving within the same block does not place blocks. Defaults to false.
+   * @default false
+   * Introduced in format version 1.26.70 (older versions may reject it).
+   * @minecraft place_only_on_block_position_change
+   */
+  placeOnlyOnBlockPositionChange?: boolean;
+  /**
+   * Controls the checks applied at each trail block placement position before placing the trail block. 'none' applies no placement checks, 'block' applies block placement conditions, and 'standard' applies standard block placement rules, including clearance from entities that obstruct block placement.
+   * @default "block"
+   * Introduced in format version 1.26.70 (older versions may reject it).
+   * @minecraft placement_checks
+   */
+  placementChecks?: "none" | "block" | "standard";
+  /**
+   * Conditions that must all be satisfied relative to the trail block placement position. Block types within one condition are alternatives. When omitted, defaults to [{ "y_offset": 0, "block_types": ["minecraft:air"] }].
+   * Introduced in format version 1.26.70 (older versions may reject it).
+   * @minecraft placement_conditions
+   */
+  placementConditions?: ({
+    /**
+     * Block types that satisfy this condition at its vertical offset from the placement position.
+     * @minecraft block_types
+     */
+    blockTypes?: ({
+      /**
+       * @default ""
+       * @minecraft name
+       */
+      name?: string;
+      /** @minecraft states */
+      states?: Record<string, number | string | boolean>;
+      /**
+       * @default ""
+       * @minecraft tags
+       */
+      tags?: string;
+    } | string)[];
+    /**
+     * Vertical offset from the trail block placement position. Defaults to 0.
+     * @default 0
+     * @integer Whole number only (fractions are rejected by the build).
+     * @minecraft y_offset
+     */
+    yOffset?: number;
+  })[];
+  /**
+   * One or more conditions that must be met in order to cause the chosen block type to be placed.
+   * Introduced in format version 1.26.70 (older versions may reject it).
+   * @minecraft placement_filter
+   */
+  placementFilter?: {
+    /**
+     * The domain the test should be performed in.
+     * @minecraft domain
+     */
+    domain?: boolean | number | string;
+    /**
+     * The comparison to apply with 'value'.
+     * @minecraft operator
+     */
+    operator?: boolean | number | string;
+    /**
+     * The subject of this filter test.
+     * @minecraft subject
+     */
+    subject?: boolean | number | string;
+    /**
+     * The name of the test to apply.
+     * @minecraft test
+     */
+    test: string;
+    /**
+     * The value being compared with the test.
+     * @minecraft value
+     */
+    value?: boolean | number | string;
+  } | unknown[] | {
+    /**
+     * Evaluates all tests in the group, all must pass in order for the group to pass.
+     * @minecraft AND
+     */
+    AND?: unknown;
+    /**
+     * Evaluates all tests in the group, all must fail in order for the group to pass.
+     * @minecraft NOT
+     */
+    NOT?: unknown;
+    /**
+     * Evaluates tests in the group, one or more must pass in order for the group to pass.
+     * @minecraft OR
+     */
+    OR?: unknown;
+    /**
+     * Evaluates all tests in the group, all must pass in order for the group to pass.
+     * @minecraft all
+     */
+    all?: unknown;
+    /**
+     * Evaluates all tests in the group, all must pass in order for the group to pass.
+     * @minecraft all_of
+     */
+    allOf?: unknown;
+    /**
+     * Evaluates tests in the group, one or more must pass in order for the group to pass.
+     * @minecraft any
+     */
+    any?: unknown;
+    /**
+     * Evaluates tests in the group, one or more must pass in order for the group to pass.
+     * @minecraft any_of
+     */
+    anyOf?: unknown;
+    /**
+     * Evaluates all tests in the group, all must fail in order for the group to pass.
+     * @minecraft none_of
+     */
+    noneOf?: unknown;
+  };
+  /**
+   * Controls the horizontal placement pattern. 'corners' places four corner blocks, 'square' fills a square, and 'circle' fills a circular disk. Defaults to 'corners'.
+   * @default "corners"
+   * Introduced in format version 1.26.70 (older versions may reject it).
+   * @minecraft shape
+   */
+  shape?: "corners" | "square" | "circle";
 }
 
 /**
@@ -10283,6 +10506,8 @@ export interface GeneratedEntityComponents {
   cannotBeAttacked?: CannotBeAttackedComponent;
   /** @minecraft minecraft:can_power_jump */
   canPowerJump?: CanPowerJumpComponent;
+  /** @minecraft minecraft:can_stand_on_brittle_ice */
+  canStandOnBrittleIce?: CanStandOnBrittleIceComponent;
   /** @minecraft minecraft:can_stand_on_powder_snow */
   canStandOnPowderSnow?: CanStandOnPowderSnowComponent;
   /** @minecraft minecraft:celebrate_hunt */

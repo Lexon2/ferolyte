@@ -68,10 +68,16 @@ generated from `displayName`. A file may export one builder or an array of build
   `transformation.delay` as `{ value }`, a number `jumpDelay` / `curedDiscount` / `timer.time` (from 1.26.50) as `{ min, max }`, an
   `attack.damage` pair as `{ min, max }`. Block `version` 1.26.60+ writes a single `collisionBox` as a list.
 - Block `version` 1.26.70+: `collisionBox` boxes are written as `{ min, max }` corners (x/z 0..16, not -8..8; 1 to 32 boxes), and
-  `destructibleByMining.secondsToDestroy` as `base_time_to_destroy` (same unit). Keep writing `origin` / `size` / `secondsToDestroy`.
-- Raising `version` to 1.26.70 changes game defaults: a server entity's projectile `on_hit.impact_damage` dealt to players by mob-fired
-  projectiles scales with difficulty (`scale_damage_with_difficulty: false` turns it off), and an item's `projectile.minimum_critical_power`
-  defaults to -1 (no critical hits). Both fields are not in the typings yet: write the whole component in `rawComponents`, or keep the older `version`.
+  the mining time as `base_time_to_destroy` (same unit as `seconds_to_destroy`). The config takes either form (`origin` / `size` or
+  `min` / `max`, `secondsToDestroy` or `baseTimeToDestroy`): ferolyte writes the form of the written format, older formats get
+  `origin` / `size` and `seconds_to_destroy`. A collision shape id (`collisionBox: 'myaddon:shape'`, VoxelShape experiment) needs 1.26.70.
+- Raising `version` to 1.26.70 changes game defaults: a server entity's projectile `onHit.impactDamage` dealt to players by mob-fired
+  projectiles scales with difficulty (`scaleDamageWithDifficulty: false` turns it off; `deathMessageOverride` sets the kill message key),
+  and an item's `projectile.minimumCriticalPower` defaults to -1 (no critical hits).
+- Typed 1.26.70 fields: `blockEntity.container.showUiOnInteraction`, `jukeboxPlaylistSource`, `teleport` (`canTeleportIntoLiquid`,
+  `onTeleportSound`, `targetTeleportDistance`, `targetTeleportOffset`), the reworked `trail` (`extent`, `offset`, `placementChecks`, …;
+  `radius` / `replaceableBlocks` / `spawnFilter` / `spawnOffset` / `forceReplaceMatchedBlocks` are not written from 1.26.70),
+  `canStandOnBrittleIce`, `triggerOnEndWhenInterrupted` on `timerFlag1`..`3`.
 - Identifiers use a namespace: `myaddon:thing`. Never edit generated output in the build folder.
 - Diagnostics name the file and field path: fix the reported field, do not silence them.
 - Reference checks: unknown geometry / animation / render controller / texture / item icon / component group /

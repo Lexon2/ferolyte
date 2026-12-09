@@ -1,1 +1,1 @@
-{ "enum": { "$append": ["breath_of_the_nautilus", "heal"] } }
+{ "enum": { "$append": ["breath_of_the_nautilus", "heal", "freezing"] } }

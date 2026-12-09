@@ -1,0 +1,15 @@
+{
+  "properties": {
+    "container": {
+      "description": "Adds a container to this block (stable from game 1.26.70; block format 1.26.20 or newer).",
+      "properties": {
+        "show_ui_on_interaction": {
+          "title": "Show UI On Interaction",
+          "description": "Determines whether interacting with this block opens its container UI. When false, normal block interaction events (`onPlayerInteract`) can run instead. Game 1.26.70.",
+          "type": "boolean",
+          "default": true
+        }
+      }
+    }
+  }
+}

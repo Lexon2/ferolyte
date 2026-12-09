@@ -1,9 +1,13 @@
 {
   "block/minecraft:collision_box": [
-    "TYPE"
+    "TYPE",
+    "LOST_FIELD"
   ],
   "block/minecraft:custom_components": [
     "TYPE"
+  ],
+  "block/minecraft:destructible_by_mining": [
+    "LOST_FIELD"
   ],
   "block/minecraft:instrument_sound": [
     "REJECTED"

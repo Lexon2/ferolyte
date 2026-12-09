@@ -1,6 +1,6 @@
 {
   "x-new-component": "minecraft:behavior.hover",
-  "x-official": "official 1.21.80–1.26.60",
+  "x-official": "official 1.21.80–1.26.70",
   "description": "Allows the mob to hover in place.",
   "properties": {
     "control_flags": {

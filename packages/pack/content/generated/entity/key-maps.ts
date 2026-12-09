@@ -24,14 +24,14 @@ export const keyMaps: Record<string, KeyMapNode> = {
     "entity_type",
     {},
     {
-     "d": "not in the official Mojang schemas (1.21.80–1.26.60); no proof that the game rejects it. Vanilla corpus uses it in 1.21.90: 1."
+     "d": "not in the official Mojang schemas (1.21.80–1.26.70); no proof that the game rejects it. Vanilla corpus uses it in 1.21.90: 1."
     }
    ],
    "spawnEvent": [
     "spawn_event",
     {},
     {
-     "d": "not in the official Mojang schemas (1.21.80–1.26.60); no proof that the game rejects it. Vanilla corpus uses it in 1.21.90: 1."
+     "d": "not in the official Mojang schemas (1.21.80–1.26.70); no proof that the game rejects it. Vanilla corpus uses it in 1.21.90: 1."
     }
    ],
    "riders": [
@@ -821,7 +821,7 @@ export const keyMaps: Record<string, KeyMapNode> = {
     "speed_multiplier",
     {},
     {
-     "d": "not in the official Mojang schemas (1.21.80–1.26.60); no proof that the game rejects it."
+     "d": "not in the official Mojang schemas (1.21.80–1.26.70); no proof that the game rejects it."
     }
    ],
    "controlFlags": [
@@ -1075,7 +1075,7 @@ export const keyMaps: Record<string, KeyMapNode> = {
     "ignore_visibilty",
     {},
     {
-     "d": "not in the official Mojang schemas (1.21.80–1.26.60); no proof that the game rejects it."
+     "d": "not in the official Mojang schemas (1.21.80–1.26.70); no proof that the game rejects it."
     }
    ],
    "maxDist": [
@@ -1602,7 +1602,7 @@ export const keyMaps: Record<string, KeyMapNode> = {
     "speed_multiplier",
     {},
     {
-     "d": "not in the official Mojang schemas (1.21.80–1.26.60); no proof that the game rejects it."
+     "d": "not in the official Mojang schemas (1.21.80–1.26.70); no proof that the game rejects it."
     }
    ],
    "controlFlags": [
@@ -2149,7 +2149,7 @@ export const keyMaps: Record<string, KeyMapNode> = {
     "buoyancy",
     {},
     {
-     "d": "not in the official Mojang schemas (1.21.80–1.26.60); no proof that the game rejects it."
+     "d": "not in the official Mojang schemas (1.21.80–1.26.70); no proof that the game rejects it."
     }
    ],
    "bigWaveProbability": [
@@ -2206,6 +2206,9 @@ export const keyMaps: Record<string, KeyMapNode> = {
  "component:canJoinRaid": {},
  "component:cannotBeAttacked": {},
  "component:canPowerJump": {},
+ "component:canStandOnBrittleIce": {
+  "a": {}
+ },
  "component:canStandOnPowderSnow": {},
  "behavior:celebrate": {
   "p": {
@@ -2290,7 +2293,7 @@ export const keyMaps: Record<string, KeyMapNode> = {
     "speed_multiplier",
     {},
     {
-     "d": "not in the official Mojang schemas (1.21.80–1.26.60); no proof that the game rejects it."
+     "d": "not in the official Mojang schemas (1.21.80–1.26.70); no proof that the game rejects it."
     }
    ],
    "controlFlags": [
@@ -2447,7 +2450,7 @@ export const keyMaps: Record<string, KeyMapNode> = {
     "radius_change_chance",
     {},
     {
-     "d": "not in the official Mojang schemas (1.21.80–1.26.60); no proof that the game rejects it."
+     "d": "not in the official Mojang schemas (1.21.80–1.26.70); no proof that the game rejects it."
     }
    ],
    "heightAboveTargetRange": [
@@ -2466,7 +2469,7 @@ export const keyMaps: Record<string, KeyMapNode> = {
     "height_change_chance",
     {},
     {
-     "d": "not in the official Mojang schemas (1.21.80–1.26.60); no proof that the game rejects it."
+     "d": "not in the official Mojang schemas (1.21.80–1.26.70); no proof that the game rejects it."
     }
    ],
    "goalRadius": [
@@ -2890,7 +2893,7 @@ export const keyMaps: Record<string, KeyMapNode> = {
     "sound_chance",
     {},
     {
-     "d": "not in the official Mojang schemas (1.21.80–1.26.60); no proof that the game rejects it."
+     "d": "not in the official Mojang schemas (1.21.80–1.26.70); no proof that the game rejects it."
     }
    ]
   }
@@ -3062,7 +3065,7 @@ export const keyMaps: Record<string, KeyMapNode> = {
     "max_dist",
     {},
     {
-     "d": "not in the official Mojang schemas (1.21.80–1.26.60); no proof that the game rejects it."
+     "d": "not in the official Mojang schemas (1.21.80–1.26.70); no proof that the game rejects it."
     }
    ],
    "maxPathTime": [
@@ -3111,14 +3114,14 @@ export const keyMaps: Record<string, KeyMapNode> = {
     "set_persistent",
     {},
     {
-     "d": "not in the official Mojang schemas (1.21.80–1.26.60); no proof that the game rejects it."
+     "d": "not in the official Mojang schemas (1.21.80–1.26.70); no proof that the game rejects it."
     }
    ],
    "targetDist": [
     "target_dist",
     {},
     {
-     "d": "not in the official Mojang schemas (1.21.80–1.26.60); no proof that the game rejects it."
+     "d": "not in the official Mojang schemas (1.21.80–1.26.70); no proof that the game rejects it."
     }
    ],
    "trackTarget": [
@@ -3454,7 +3457,7 @@ export const keyMaps: Record<string, KeyMapNode> = {
     "speed_multiplier",
     {},
     {
-     "d": "not in the official Mojang schemas (1.21.80–1.26.60); no proof that the game rejects it."
+     "d": "not in the official Mojang schemas (1.21.80–1.26.70); no proof that the game rejects it."
     }
    ],
    "controlFlags": [
@@ -5751,7 +5754,7 @@ export const keyMaps: Record<string, KeyMapNode> = {
     "chance",
     {},
     {
-     "d": "not in the official Mojang schemas (1.21.80–1.26.60); no proof that the game rejects it."
+     "d": "not in the official Mojang schemas (1.21.80–1.26.70); no proof that the game rejects it."
     }
    ]
   }
@@ -6797,7 +6800,7 @@ export const keyMaps: Record<string, KeyMapNode> = {
     "knockback_strength",
     {},
     {
-     "d": "not in the official Mojang schemas (1.21.80–1.26.60); no proof that the game rejects it."
+     "d": "not in the official Mojang schemas (1.21.80–1.26.70); no proof that the game rejects it."
     }
    ],
    "knockbackFilters": [
@@ -6822,7 +6825,7 @@ export const keyMaps: Record<string, KeyMapNode> = {
     "track_target",
     {},
     {
-     "d": "not in the official Mojang schemas (1.21.80–1.26.60); no proof that the game rejects it."
+     "d": "not in the official Mojang schemas (1.21.80–1.26.70); no proof that the game rejects it."
     }
    ],
    "onRoarEnd": [
@@ -7066,7 +7069,7 @@ export const keyMaps: Record<string, KeyMapNode> = {
     "target_dist",
     {},
     {
-     "d": "not in the official Mojang schemas (1.21.80–1.26.60); no proof that the game rejects it."
+     "d": "not in the official Mojang schemas (1.21.80–1.26.70); no proof that the game rejects it."
     }
    ]
   }
@@ -7208,7 +7211,7 @@ export const keyMaps: Record<string, KeyMapNode> = {
     "target_distance",
     {},
     {
-     "d": "not in the official Mojang schemas (1.21.80–1.26.60); no proof that the game rejects it."
+     "d": "not in the official Mojang schemas (1.21.80–1.26.70); no proof that the game rejects it."
     }
    ],
    "controlFlags": [
@@ -7437,7 +7440,7 @@ export const keyMaps: Record<string, KeyMapNode> = {
     "max_dist",
     {},
     {
-     "d": "not in the official Mojang schemas (1.21.80–1.26.60); no proof that the game rejects it."
+     "d": "not in the official Mojang schemas (1.21.80–1.26.70); no proof that the game rejects it."
     }
    ],
    "maxPathTime": [
@@ -7486,14 +7489,14 @@ export const keyMaps: Record<string, KeyMapNode> = {
     "set_persistent",
     {},
     {
-     "d": "not in the official Mojang schemas (1.21.80–1.26.60); no proof that the game rejects it."
+     "d": "not in the official Mojang schemas (1.21.80–1.26.70); no proof that the game rejects it."
     }
    ],
    "targetDist": [
     "target_dist",
     {},
     {
-     "d": "not in the official Mojang schemas (1.21.80–1.26.60); no proof that the game rejects it."
+     "d": "not in the official Mojang schemas (1.21.80–1.26.70); no proof that the game rejects it."
     }
    ],
    "trackTarget": [
@@ -7544,7 +7547,7 @@ export const keyMaps: Record<string, KeyMapNode> = {
     "max_dist",
     {},
     {
-     "d": "not in the official Mojang schemas (1.21.80–1.26.60); no proof that the game rejects it."
+     "d": "not in the official Mojang schemas (1.21.80–1.26.70); no proof that the game rejects it."
     }
    ],
    "maxPathTime": [
@@ -7587,7 +7590,7 @@ export const keyMaps: Record<string, KeyMapNode> = {
     "reach_multiplier",
     {},
     {
-     "d": "not in the official Mojang schemas (1.21.80–1.26.60); no proof that the game rejects it."
+     "d": "not in the official Mojang schemas (1.21.80–1.26.70); no proof that the game rejects it."
     }
    ],
    "requireCompletePath": [
@@ -7597,14 +7600,14 @@ export const keyMaps: Record<string, KeyMapNode> = {
     "set_persistent",
     {},
     {
-     "d": "not in the official Mojang schemas (1.21.80–1.26.60); no proof that the game rejects it."
+     "d": "not in the official Mojang schemas (1.21.80–1.26.70); no proof that the game rejects it."
     }
    ],
    "targetDist": [
     "target_dist",
     {},
     {
-     "d": "not in the official Mojang schemas (1.21.80–1.26.60); no proof that the game rejects it."
+     "d": "not in the official Mojang schemas (1.21.80–1.26.70); no proof that the game rejects it."
     }
    ],
    "trackTarget": [
@@ -7737,7 +7740,7 @@ export const keyMaps: Record<string, KeyMapNode> = {
     "destination_pos_search_spread_degrees",
     {},
     {
-     "d": "not in the official Mojang schemas (1.21.80–1.26.60); no proof that the game rejects it."
+     "d": "not in the official Mojang schemas (1.21.80–1.26.70); no proof that the game rejects it."
     }
    ],
    "destinationPositionRange": [
@@ -8407,7 +8410,7 @@ export const keyMaps: Record<string, KeyMapNode> = {
     "speed_multiplier",
     {},
     {
-     "d": "not in the official Mojang schemas (1.21.80–1.26.60); no proof that the game rejects it."
+     "d": "not in the official Mojang schemas (1.21.80–1.26.70); no proof that the game rejects it."
     }
    ],
    "controlFlags": [
@@ -9166,7 +9169,7 @@ export const keyMaps: Record<string, KeyMapNode> = {
     "attack_interval_min",
     {},
     {
-     "d": "not in the official Mojang schemas (1.21.80–1.26.60); no proof that the game rejects it."
+     "d": "not in the official Mojang schemas (1.21.80–1.26.70); no proof that the game rejects it."
     }
    ],
    "attackOwner": [
@@ -9327,7 +9330,7 @@ export const keyMaps: Record<string, KeyMapNode> = {
     "cooldown",
     {},
     {
-     "d": "not in the official Mojang schemas (1.21.80–1.26.60); no proof that the game rejects it."
+     "d": "not in the official Mojang schemas (1.21.80–1.26.70); no proof that the game rejects it."
     }
    ],
    "mustReach": [
@@ -10009,7 +10012,7 @@ export const keyMaps: Record<string, KeyMapNode> = {
     "search_radius",
     {},
     {
-     "d": "not in the official Mojang schemas (1.21.80–1.26.60); no proof that the game rejects it."
+     "d": "not in the official Mojang schemas (1.21.80–1.26.70); no proof that the game rejects it."
     }
    ],
    "searchRange": [
@@ -10687,6 +10690,20 @@ export const keyMaps: Record<string, KeyMapNode> = {
          ],
          "setLastHurtRequiresDamage": [
           "set_last_hurt_requires_damage"
+         ],
+         "scaleDamageWithDifficulty": [
+          "scale_damage_with_difficulty",
+          {},
+          {
+           "s": "1.26.70"
+          }
+         ],
+         "deathMessageOverride": [
+          "death_message_override",
+          {},
+          {
+           "s": "1.26.70"
+          }
          ]
         }
        }
@@ -10913,7 +10930,7 @@ export const keyMaps: Record<string, KeyMapNode> = {
     "owner_launch_immunity_ticks",
     {},
     {
-     "d": "not in the official Mojang schemas (1.21.80–1.26.60); no proof that the game rejects it."
+     "d": "not in the official Mojang schemas (1.21.80–1.26.70); no proof that the game rejects it."
     }
    ]
   }
@@ -11169,7 +11186,7 @@ export const keyMaps: Record<string, KeyMapNode> = {
      "n": "trigger"
     },
     {
-     "d": "not in the official Mojang schemas (1.21.80–1.26.60); no proof that the game rejects it."
+     "d": "not in the official Mojang schemas (1.21.80–1.26.70); no proof that the game rejects it."
     }
    ]
   }
@@ -11222,7 +11239,7 @@ export const keyMaps: Record<string, KeyMapNode> = {
     "avoid_damage_blocks",
     {},
     {
-     "d": "not in the official Mojang schemas (1.21.80–1.26.60); no proof that the game rejects it. Vanilla corpus uses it in 1.26.0: 1."
+     "d": "not in the official Mojang schemas (1.21.80–1.26.70); no proof that the game rejects it. Vanilla corpus uses it in 1.26.0: 1."
     }
    ],
    "canLandOnTrees": [
@@ -11238,7 +11255,7 @@ export const keyMaps: Record<string, KeyMapNode> = {
     "y_offset",
     {},
     {
-     "d": "not in the official Mojang schemas (1.21.80–1.26.60); no proof that the game rejects it. Vanilla corpus uses it in 1.26.0: 1."
+     "d": "not in the official Mojang schemas (1.21.80–1.26.70); no proof that the game rejects it. Vanilla corpus uses it in 1.26.0: 1."
     }
    ]
   }
@@ -11294,14 +11311,14 @@ export const keyMaps: Record<string, KeyMapNode> = {
     "angle_of_view_horizontal",
     {},
     {
-     "d": "not in the official Mojang schemas (1.21.80–1.26.60); no proof that the game rejects it."
+     "d": "not in the official Mojang schemas (1.21.80–1.26.70); no proof that the game rejects it."
     }
    ],
    "angleOfViewVertical": [
     "angle_of_view_vertical",
     {},
     {
-     "d": "not in the official Mojang schemas (1.21.80–1.26.60); no proof that the game rejects it."
+     "d": "not in the official Mojang schemas (1.21.80–1.26.70); no proof that the game rejects it."
     }
    ],
    "lookTime": [
@@ -11331,7 +11348,7 @@ export const keyMaps: Record<string, KeyMapNode> = {
     "look_distance",
     {},
     {
-     "d": "not in the official Mojang schemas (1.21.80–1.26.60); no proof that the game rejects it. Vanilla corpus uses it in 1.26.0: 1."
+     "d": "not in the official Mojang schemas (1.21.80–1.26.70); no proof that the game rejects it. Vanilla corpus uses it in 1.26.0: 1."
     }
    ]
   }
@@ -11504,7 +11521,7 @@ export const keyMaps: Record<string, KeyMapNode> = {
     "speed_multiplier",
     {},
     {
-     "d": "not in the official Mojang schemas (1.21.80–1.26.60); no proof that the game rejects it."
+     "d": "not in the official Mojang schemas (1.21.80–1.26.70); no proof that the game rejects it."
     }
    ],
    "controlFlags": [
@@ -11671,14 +11688,14 @@ export const keyMaps: Record<string, KeyMapNode> = {
     "attack_interval_min",
     {},
     {
-     "d": "not in the official Mojang schemas (1.21.80–1.26.60); no proof that the game rejects it. Vanilla corpus uses it in 1.26.20: 1, 1.26.0: 2."
+     "d": "not in the official Mojang schemas (1.21.80–1.26.70); no proof that the game rejects it. Vanilla corpus uses it in 1.26.0: 1."
     }
    ],
    "attackIntervalMax": [
     "attack_interval_max",
     {},
     {
-     "d": "not in the official Mojang schemas (1.21.80–1.26.60); no proof that the game rejects it. Vanilla corpus uses it in 1.26.20: 1, 1.26.0: 2."
+     "d": "not in the official Mojang schemas (1.21.80–1.26.70); no proof that the game rejects it. Vanilla corpus uses it in 1.26.0: 1."
     }
    ]
   }
@@ -11992,7 +12009,7 @@ export const keyMaps: Record<string, KeyMapNode> = {
     "sound_interval",
     {},
     {
-     "d": "not in the official Mojang schemas (1.21.80–1.26.60); no proof that the game rejects it."
+     "d": "not in the official Mojang schemas (1.21.80–1.26.70); no proof that the game rejects it."
     }
    ],
    "soundDelay": [
@@ -12440,7 +12457,7 @@ export const keyMaps: Record<string, KeyMapNode> = {
     "goal_radius",
     {},
     {
-     "d": "not in the official Mojang schemas (1.21.80–1.26.60); no proof that the game rejects it."
+     "d": "not in the official Mojang schemas (1.21.80–1.26.70); no proof that the game rejects it."
     }
    ],
    "controlFlags": [
@@ -13271,7 +13288,7 @@ export const keyMaps: Record<string, KeyMapNode> = {
     "leap_distance",
     {},
     {
-     "d": "not in the official Mojang schemas (1.21.80–1.26.60); no proof that the game rejects it."
+     "d": "not in the official Mojang schemas (1.21.80–1.26.70); no proof that the game rejects it."
     }
    ],
    "leapHeight": [
@@ -13383,7 +13400,7 @@ export const keyMaps: Record<string, KeyMapNode> = {
     "melee_fov",
     {},
     {
-     "d": "not in the official Mojang schemas (1.21.80–1.26.60); no proof that the game rejects it."
+     "d": "not in the official Mojang schemas (1.21.80–1.26.70); no proof that the game rejects it."
     }
    ],
    "minPathTime": [
@@ -13429,7 +13446,7 @@ export const keyMaps: Record<string, KeyMapNode> = {
     "set_persistent",
     {},
     {
-     "d": "not in the official Mojang schemas (1.21.80–1.26.60); no proof that the game rejects it."
+     "d": "not in the official Mojang schemas (1.21.80–1.26.70); no proof that the game rejects it."
     }
    ],
    "stompRangeMultiplier": [
@@ -13439,7 +13456,7 @@ export const keyMaps: Record<string, KeyMapNode> = {
     "target_dist",
     {},
     {
-     "d": "not in the official Mojang schemas (1.21.80–1.26.60); no proof that the game rejects it."
+     "d": "not in the official Mojang schemas (1.21.80–1.26.70); no proof that the game rejects it."
     }
    ],
    "trackTarget": [
@@ -14499,6 +14516,49 @@ export const keyMaps: Record<string, KeyMapNode> = {
     {
      "n": "filters"
     }
+   ],
+   "canTeleportIntoLiquid": [
+    "can_teleport_into_liquid",
+    {},
+    {
+     "s": "1.26.70"
+    }
+   ],
+   "onTeleportSound": [
+    "on_teleport_sound",
+    {},
+    {
+     "s": "1.26.70"
+    }
+   ],
+   "targetTeleportDistance": [
+    "target_teleport_distance",
+    {
+     "n": "range-object"
+    },
+    {
+     "s": "1.26.70"
+    }
+   ],
+   "targetTeleportOffset": [
+    "target_teleport_offset",
+    {
+     "i": {},
+     "p": {
+      "x": [
+       "x"
+      ],
+      "y": [
+       "y"
+      ],
+      "z": [
+       "z"
+      ]
+     }
+    },
+    {
+     "s": "1.26.70"
+    }
    ]
   }
  },
@@ -14731,6 +14791,13 @@ export const keyMaps: Record<string, KeyMapNode> = {
     {
      "n": "trigger"
     }
+   ],
+   "triggerOnEndWhenInterrupted": [
+    "trigger_on_end_when_interrupted",
+    {},
+    {
+     "s": "1.26.0"
+    }
    ]
   }
  },
@@ -14771,6 +14838,13 @@ export const keyMaps: Record<string, KeyMapNode> = {
     {
      "n": "trigger"
     }
+   ],
+   "triggerOnEndWhenInterrupted": [
+    "trigger_on_end_when_interrupted",
+    {},
+    {
+     "s": "1.26.0"
+    }
    ]
   }
  },
@@ -14810,6 +14884,13 @@ export const keyMaps: Record<string, KeyMapNode> = {
     "on_start",
     {
      "n": "trigger"
+    }
+   ],
+   "triggerOnEndWhenInterrupted": [
+    "trigger_on_end_when_interrupted",
+    {},
+    {
+     "s": "1.26.0"
     }
    ]
   }
@@ -14921,24 +15002,187 @@ export const keyMaps: Record<string, KeyMapNode> = {
       }
      },
      "r": 1
+    },
+    {
+     "r": {
+      "since": "1.26.70"
+     }
     }
    ],
    "radius": [
-    "radius"
+    "radius",
+    {},
+    {
+     "r": {
+      "since": "1.26.70"
+     }
+    }
    ],
    "forceReplaceMatchedBlocks": [
-    "force_replace_matched_blocks"
+    "force_replace_matched_blocks",
+    {},
+    {
+     "r": {
+      "since": "1.26.70"
+     }
+    }
    ],
    "spawnFilter": [
     "spawn_filter",
     {
      "n": "filters"
+    },
+    {
+     "r": {
+      "since": "1.26.70"
+     }
     }
    ],
    "spawnOffset": [
     "spawn_offset",
     {
      "i": {}
+    },
+    {
+     "r": {
+      "since": "1.26.70"
+     }
+    }
+   ],
+   "extent": [
+    "extent",
+    {},
+    {
+     "s": "1.26.70"
+    }
+   ],
+   "offset": [
+    "offset",
+    {
+     "i": {},
+     "p": {
+      "x": [
+       "x"
+      ],
+      "y": [
+       "y"
+      ],
+      "z": [
+       "z"
+      ]
+     }
+    },
+    {
+     "s": "1.26.70"
+    }
+   ],
+   "placeOnlyOnBlockPositionChange": [
+    "place_only_on_block_position_change",
+    {},
+    {
+     "s": "1.26.70"
+    }
+   ],
+   "placementChecks": [
+    "placement_checks",
+    {},
+    {
+     "s": "1.26.70"
+    }
+   ],
+   "placementConditions": [
+    "placement_conditions",
+    {
+     "i": {
+      "p": {
+       "blockTypes": [
+        "block_types",
+        {
+         "i": {
+          "p": {
+           "name": [
+            "name"
+           ],
+           "states": [
+            "states",
+            {
+             "a": {}
+            }
+           ],
+           "tags": [
+            "tags"
+           ]
+          }
+         },
+         "r": 1
+        }
+       ],
+       "yOffset": [
+        "y_offset"
+       ]
+      }
+     },
+     "r": 1
+    },
+    {
+     "s": "1.26.70"
+    }
+   ],
+   "placementFilter": [
+    "placement_filter",
+    {
+     "p": {
+      "domain": [
+       "domain"
+      ],
+      "operator": [
+       "operator"
+      ],
+      "subject": [
+       "subject"
+      ],
+      "test": [
+       "test"
+      ],
+      "value": [
+       "value"
+      ],
+      "AND": [
+       "AND"
+      ],
+      "NOT": [
+       "NOT"
+      ],
+      "OR": [
+       "OR"
+      ],
+      "all": [
+       "all"
+      ],
+      "allOf": [
+       "all_of"
+      ],
+      "any": [
+       "any"
+      ],
+      "anyOf": [
+       "any_of"
+      ],
+      "noneOf": [
+       "none_of"
+      ]
+     },
+     "i": {}
+    },
+    {
+     "s": "1.26.70"
+    }
+   ],
+   "shape": [
+    "shape",
+    {},
+    {
+     "s": "1.26.70"
     }
    ]
   }
@@ -16073,14 +16317,14 @@ export const keyMaps: Record<string, KeyMapNode> = {
     "sound_delay_max",
     {},
     {
-     "d": "not in the official Mojang schemas (1.21.80–1.26.60); no proof that the game rejects it."
+     "d": "not in the official Mojang schemas (1.21.80–1.26.70); no proof that the game rejects it."
     }
    ],
    "soundDelayMin": [
     "sound_delay_min",
     {},
     {
-     "d": "not in the official Mojang schemas (1.21.80–1.26.60); no proof that the game rejects it."
+     "d": "not in the official Mojang schemas (1.21.80–1.26.70); no proof that the game rejects it."
     }
    ],
    "useBlockMax": [

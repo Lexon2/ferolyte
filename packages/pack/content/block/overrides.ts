@@ -38,6 +38,25 @@ const toMinMaxBox = (box: unknown): unknown => {
   return { ...rest, min, max: [min[0] + size[0], min[1] + size[1], min[2] + size[2]] };
 };
 
+/**
+ * `{ min, max }` (x/z 0..16, defaults of format 1.26.70: [0, 0, 0] / [16, 16, 16]) -> `{ origin, size }` (x/z -8..8)
+ * for block formats before 1.26.70; other shapes as given.
+ */
+const toOriginSizeBox = (box: unknown): unknown => {
+  if (!isPlainObject(box) || (box.min === undefined && box.max === undefined)) {
+    return box;
+  }
+  const min = isVec3(box.min) ? box.min : [0, 0, 0];
+  const max = isVec3(box.max) ? box.max : [16, 16, 16];
+  const { min: _min, max: _max, ...rest } = box;
+
+  return {
+    ...rest,
+    origin: [min[0] - 8, min[1], min[2] - 8],
+    size: [max[0] - min[0], max[1] - min[1], max[2] - min[2]],
+  };
+};
+
 /** SDK sugar of block components; everything else is generated from the schemas. */
 export const blockOverrides: Record<string, ComponentOverride> = {
   /**
@@ -124,16 +143,38 @@ export const blockOverrides: Record<string, ComponentOverride> = {
   /**
    * Block format 1.26.60 accepts `collision_box` only as a boolean or a list of boxes: a single box is written as a
    * one-element list there (older formats keep the single box). From format 1.26.70 a box is `min` / `max` corners
-   * (`origin` / `size` are deprecated): x and z run 0..16 instead of -8..8; the list holds 1 to 32 boxes.
+   * (`origin` / `size` are deprecated): x and z run 0..16 instead of -8..8; the list holds 1 to 32 boxes. Boxes are
+   * written in the corner form of the written format, whichever form the config uses; a collision shape id (string)
+   * needs format 1.26.70.
    */
   collisionBox: {
     build: (config, ctx, generic) => {
       const listed =
         isPlainObject(config) && writtenAtLeast(ctx, '1.26.60') ? [config] : config;
       const out = generic(listed);
-      const boxes = out?.['minecraft:collision_box'];
-      if (out === undefined || !Array.isArray(boxes) || !writtenAtLeast(ctx, MIN_MAX_BOX_FORMAT)) {
+      const value = out?.['minecraft:collision_box'];
+      if (out === undefined || typeof value === 'boolean' || value === undefined) {
         return out;
+      }
+      const minMax = writtenAtLeast(ctx, MIN_MAX_BOX_FORMAT);
+      if (typeof value === 'string') {
+        if (!minMax) {
+          logContentError(
+            ctx,
+            `collisionBox "${value}" is a collision shape id: block format ${MIN_MAX_BOX_FORMAT} or newer only (set version: '${MIN_MAX_BOX_FORMAT}')`,
+          );
+        }
+
+        return out;
+      }
+      const boxes = Array.isArray(value) ? value : [value];
+      if (!minMax) {
+        return {
+          ...out,
+          'minecraft:collision_box': Array.isArray(value)
+            ? value.map(toOriginSizeBox)
+            : toOriginSizeBox(value),
+        };
       }
       if (boxes.length === 0 || boxes.length > MAX_COLLISION_BOXES) {
         logContentError(
@@ -149,21 +190,27 @@ export const blockOverrides: Record<string, ComponentOverride> = {
   },
   /**
    * Block format 1.26.70 renamed `seconds_to_destroy` to `base_time_to_destroy` (required; same unit: vanilla calcite
-   * writes 0.75, its hardness). The SDK field stays `secondsToDestroy`.
+   * writes 0.75, its hardness). `secondsToDestroy` and `baseTimeToDestroy` are the same value: it is written under the
+   * name of the written format (`base_time_to_destroy`, 0 when omitted, from 1.26.70; `seconds_to_destroy` before).
    */
   destructibleByMining: {
     build: (config, ctx, generic) => {
-      const out = generic(config);
-      const mining = out?.['minecraft:destructible_by_mining'];
-      if (out === undefined || !isPlainObject(mining) || !writtenAtLeast(ctx, MIN_MAX_BOX_FORMAT)) {
-        return out;
+      if (!isPlainObject(config)) {
+        return generic(config);
       }
-      const { seconds_to_destroy: seconds, ...rest } = mining;
+      const { secondsToDestroy: seconds, baseTimeToDestroy: base, ...rest } = config;
+      if (seconds !== undefined && base !== undefined) {
+        logContentError(
+          ctx,
+          'destructibleByMining sets both secondsToDestroy and baseTimeToDestroy (one value, old and new name): write one',
+        );
+      }
+      const time = base ?? seconds;
+      if (writtenAtLeast(ctx, MIN_MAX_BOX_FORMAT)) {
+        return generic({ ...rest, baseTimeToDestroy: time ?? 0 });
+      }
 
-      return {
-        ...out,
-        'minecraft:destructible_by_mining': { base_time_to_destroy: seconds ?? 0, ...rest },
-      };
+      return generic(time === undefined ? rest : { ...rest, secondsToDestroy: time });
     },
   },
 };

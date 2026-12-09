@@ -54,6 +54,7 @@ export const entityComponentRegistry: Record<string, GeneratedEntry> = {
   canJoinRaid: entry('minecraft:can_join_raid', 'canJoinRaid', 'component', true, false, undefined, undefined),
   cannotBeAttacked: entry('minecraft:cannot_be_attacked', 'cannotBeAttacked', 'component', true, false, undefined, undefined),
   canPowerJump: entry('minecraft:can_power_jump', 'canPowerJump', 'component', true, false, undefined, undefined),
+  canStandOnBrittleIce: entry('minecraft:can_stand_on_brittle_ice', 'canStandOnBrittleIce', 'component', false, false, undefined, "the official Mojang schema has a body without properties"),
   canStandOnPowderSnow: entry('minecraft:can_stand_on_powder_snow', 'canStandOnPowderSnow', 'component', true, false, undefined, undefined),
   celebrateHunt: entry('minecraft:celebrate_hunt', 'celebrateHunt', 'component', false, false, undefined, undefined),
   collisionBox: entry('minecraft:collision_box', 'collisionBox', 'component', false, false, undefined, undefined),

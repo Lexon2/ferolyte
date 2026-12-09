@@ -1,6 +1,6 @@
 {
   "x-new-component": "minecraft:on_interact",
-  "x-official": "official 1.26.20–1.26.60",
+  "x-official": "official 1.26.20–1.26.70",
   "title": "Interact Component",
   "type": "object",
   "additionalProperties": {},

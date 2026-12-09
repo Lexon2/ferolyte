@@ -43,8 +43,9 @@ Both `moduleResolution: "bundler"` (the `ferolyte init` template) and `"node"` w
   that older formats accepted are written in the accepted form there: a single `rideable.seats` entry, `healable.items[].effects` entry,
   `spellEffects.removeEffects` string or transformation sound becomes a list, a number `transformation.delay` becomes `{ value }`, and a number
   `movementJump.jumpDelay` / `economyTradeTable.curedDiscount` becomes `{ min, max }` (`timer.time` from 1.26.50). Block `version: '1.26.60'`
-  writes a single `collisionBox` as a list; block `version: '1.26.70'` writes collision boxes as `{ min, max }` corners and
-  `secondsToDestroy` as `base_time_to_destroy`. Older formats keep the shapes as written.
+  writes a single `collisionBox` as a list; block `version: '1.26.70'` writes collision boxes as `{ min, max }` corners and the mining
+  time as `base_time_to_destroy`. Either form is accepted in the config (`origin` / `size` or `min` / `max`, `secondsToDestroy` or
+  `baseTimeToDestroy`) and written in the form of the target format.
 - **Escape hatches:**
   - `'namespace:name': {...}` in item/block `components` for custom components;
   - `rawComponents` for anything written verbatim.

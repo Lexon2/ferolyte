@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import ts from 'typescript';
-import { afterAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { collectDiagnostics } from '@ferolyte/cli/compiler/check/diagnostics-collector';
 
@@ -107,6 +107,10 @@ const typeErrors = (): Map<string, string[]> => {
 };
 
 afterAll(() => rmSync(RUNTIME_DIR, { recursive: true, force: true }));
+// The first example import transforms the whole pack barrel (~5 s cold, the 5 s test limit): warm it up once here.
+beforeAll(async () => {
+  await import('@ferolyte/pack/index');
+}, 120_000);
 
 describe('documentation examples', () => {
   it('finds the examples of every content type', () => {

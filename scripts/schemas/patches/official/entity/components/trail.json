@@ -1,0 +1,424 @@
+{
+  "properties": {
+    "extent": {
+      "default": 0,
+      "description": "Maximum horizontal distance from the center at which blocks can be placed.",
+      "maximum": 16,
+      "minimum": 0,
+      "type": "integer",
+      "x-since": "1.26.70"
+    },
+    "offset": {
+      "oneOf": [
+        {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        {
+          "properties": {
+            "x": {
+              "default": 0,
+              "type": "number"
+            },
+            "y": {
+              "default": 0,
+              "type": "number"
+            },
+            "z": {
+              "default": 0,
+              "type": "number"
+            }
+          },
+          "type": "object"
+        }
+      ],
+      "title": "vec3",
+      "default": [
+        0,
+        0,
+        0
+      ],
+      "description": "Offset from the entity's position used to determine where trail blocks are placed and placement checks are applied, capped at 16 blocks away. X and Z are relative to the entity's orientation and rotate to its nearest cardinal facing; Y is a vertical offset.",
+      "x-since": "1.26.70"
+    },
+    "place_only_on_block_position_change": {
+      "default": false,
+      "description": "When true, trail blocks are only placed on ticks where the bottom of the entity moves into a different block position, or where the entity lands (goes from airborne to grounded). Standing still or moving within the same block does not place blocks. Defaults to false.",
+      "type": "boolean",
+      "x-since": "1.26.70"
+    },
+    "placement_checks": {
+      "enum": [
+        "none",
+        "block",
+        "standard"
+      ],
+      "title": "TrailPlacementChecks",
+      "type": "string",
+      "x-enum-binary-value": [
+        0,
+        1,
+        2
+      ],
+      "default": "block",
+      "description": "Controls the checks applied at each trail block placement position before placing the trail block. 'none' applies no placement checks, 'block' applies block placement conditions, and 'standard' applies standard block placement rules, including clearance from entities that obstruct block placement.",
+      "x-since": "1.26.70"
+    },
+    "placement_conditions": {
+      "default": [
+        {
+          "block_types": [
+            {
+              "name": "minecraft:air",
+              "states": {},
+              "tags": ""
+            }
+          ],
+          "y_offset": 0
+        }
+      ],
+      "description": "Conditions that must all be satisfied relative to the trail block placement position. Block types within one condition are alternatives. When omitted, defaults to [{ \"y_offset\": 0, \"block_types\": [\"minecraft:air\"] }].",
+      "items": {
+        "properties": {
+          "block_types": {
+            "default": [],
+            "description": "Block types that satisfy this condition at its vertical offset from the placement position.",
+            "items": {
+              "oneOf": [
+                {
+                  "properties": {
+                    "name": {
+                      "default": "",
+                      "type": "string"
+                    },
+                    "states": {
+                      "additionalProperties": {
+                        "oneOf": [
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "boolean"
+                          }
+                        ],
+                        "title": "compound_proxy"
+                      },
+                      "default": {},
+                      "type": "object"
+                    },
+                    "tags": {
+                      "default": "",
+                      "type": "string"
+                    }
+                  },
+                  "title": "BlockDescriptorProxy",
+                  "type": "object",
+                  "x-runtime-constraint-description": "Check that a valid block name or expression is provided, and in the latter case verify that there are no block states as well"
+                },
+                {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "properties": {
+                    "name": {
+                      "default": "",
+                      "type": "string"
+                    },
+                    "states": {
+                      "additionalProperties": {
+                        "oneOf": [
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "type": "string"
+                          },
+                          {
+                            "type": "boolean"
+                          }
+                        ],
+                        "title": "compound_proxy"
+                      },
+                      "default": {},
+                      "type": "object"
+                    },
+                    "tags": {
+                      "default": "",
+                      "type": "string"
+                    }
+                  },
+                  "title": "BlockDescriptorProxy",
+                  "type": "object",
+                  "x-runtime-constraint-description": "Check that a valid block name or expression is provided, and in the latter case verify that there are no block states as well"
+                }
+              ],
+              "title": "Block Descriptor"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "y_offset": {
+            "default": 0,
+            "description": "Vertical offset from the trail block placement position. Defaults to 0.",
+            "maximum": 16,
+            "minimum": -16,
+            "type": "integer"
+          }
+        },
+        "title": "minecraft:trail placement_conditions entry",
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array",
+      "x-since": "1.26.70"
+    },
+    "placement_filter": {
+      "description": "One or more conditions that must be met in order to cause the chosen block type to be placed.",
+      "oneOf": [
+        {
+          "properties": {
+            "domain": {
+              "description": "The domain the test should be performed in.",
+              "oneOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "x-control-value-type": "uint32"
+            },
+            "operator": {
+              "description": "The comparison to apply with 'value'.",
+              "oneOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "x-control-value-type": "uint32"
+            },
+            "subject": {
+              "description": "The subject of this filter test.",
+              "oneOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "x-control-value-type": "uint32"
+            },
+            "test": {
+              "description": "The name of the test to apply.",
+              "type": "string"
+            },
+            "value": {
+              "description": "The value being compared with the test.",
+              "oneOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "string"
+                }
+              ],
+              "x-control-value-type": "uint32"
+            }
+          },
+          "required": [
+            "test"
+          ],
+          "title": "Filter Test",
+          "type": "object"
+        },
+        {
+          "items": {
+            "x-recursive": true,
+            "description": "Filters allow data objects to specify test criteria which allows their use. Filters can be defined by a single object of type (Filter Test), an array of tests, collection groups, or a combination of these objects."
+          },
+          "type": "array"
+        },
+        {
+          "description": "Filters allow data objects to specify test criteria which allows their use. Filters can be defined by a single object of type (Filter Test), an array of tests, collection groups, or a combination of these objects.",
+          "properties": {
+            "AND": {
+              "x-recursive": true,
+              "description": "Evaluates all tests in the group, all must pass in order for the group to pass."
+            },
+            "NOT": {
+              "x-recursive": true,
+              "description": "Evaluates all tests in the group, all must fail in order for the group to pass."
+            },
+            "OR": {
+              "x-recursive": true,
+              "description": "Evaluates tests in the group, one or more must pass in order for the group to pass."
+            },
+            "all": {
+              "x-recursive": true,
+              "description": "Evaluates all tests in the group, all must pass in order for the group to pass."
+            },
+            "all_of": {
+              "x-recursive": true,
+              "description": "Evaluates all tests in the group, all must pass in order for the group to pass."
+            },
+            "any": {
+              "x-recursive": true,
+              "description": "Evaluates tests in the group, one or more must pass in order for the group to pass."
+            },
+            "any_of": {
+              "x-recursive": true,
+              "description": "Evaluates tests in the group, one or more must pass in order for the group to pass."
+            },
+            "none_of": {
+              "x-recursive": true,
+              "description": "Evaluates all tests in the group, all must fail in order for the group to pass."
+            }
+          },
+          "title": "Filter Group Map",
+          "type": "object"
+        }
+      ],
+      "title": "Filter Group",
+      "default": {
+        "AND": null,
+        "NOT": null,
+        "OR": null,
+        "all": null,
+        "all_of": null,
+        "any": null,
+        "any_of": null,
+        "none_of": null
+      },
+      "x-since": "1.26.70"
+    },
+    "shape": {
+      "enum": [
+        "corners",
+        "square",
+        "circle"
+      ],
+      "title": "TrailShape",
+      "type": "string",
+      "x-enum-binary-value": [
+        0,
+        1,
+        2
+      ],
+      "default": "corners",
+      "description": "Controls the horizontal placement pattern. 'corners' places four corner blocks, 'square' fills a square, and 'circle' fills a circular disk. Defaults to 'corners'.",
+      "x-since": "1.26.70"
+    },
+    "replaceable_blocks": {
+      "x-removed": {
+        "since": "1.26.70",
+        "reason": "the official schema of minecraft:trail has it in 1.26.60–1.26.60 and drops it from 1.26.70."
+      },
+      "x-evidence": {
+        "method": "official per-version schemas (metadata/json_schemas)",
+        "component": "minecraft:trail",
+        "field": "replaceable_blocks",
+        "officialVersions": [
+          "1.26.60"
+        ],
+        "vanillaUsage": {}
+      }
+    },
+    "radius": {
+      "x-removed": {
+        "since": "1.26.70",
+        "reason": "the official schema of minecraft:trail has it in 1.26.60–1.26.60 and drops it from 1.26.70."
+      },
+      "x-evidence": {
+        "method": "official per-version schemas (metadata/json_schemas)",
+        "component": "minecraft:trail",
+        "field": "radius",
+        "officialVersions": [
+          "1.26.60"
+        ],
+        "vanillaUsage": {}
+      }
+    },
+    "force_replace_matched_blocks": {
+      "x-removed": {
+        "since": "1.26.70",
+        "reason": "the official schema of minecraft:trail has it in 1.26.60–1.26.60 and drops it from 1.26.70."
+      },
+      "x-evidence": {
+        "method": "official per-version schemas (metadata/json_schemas)",
+        "component": "minecraft:trail",
+        "field": "force_replace_matched_blocks",
+        "officialVersions": [
+          "1.26.60"
+        ],
+        "vanillaUsage": {}
+      }
+    },
+    "spawn_filter": {
+      "x-removed": {
+        "since": "1.26.70",
+        "reason": "the official schema of minecraft:trail has it in 1.26.60–1.26.60 and drops it from 1.26.70."
+      },
+      "x-evidence": {
+        "method": "official per-version schemas (metadata/json_schemas)",
+        "component": "minecraft:trail",
+        "field": "spawn_filter",
+        "officialVersions": [
+          "1.26.60"
+        ],
+        "vanillaUsage": {}
+      }
+    },
+    "spawn_offset": {
+      "x-removed": {
+        "since": "1.26.70",
+        "reason": "the official schema of minecraft:trail has it in 1.26.60–1.26.60 and drops it from 1.26.70."
+      },
+      "x-evidence": {
+        "method": "official per-version schemas (metadata/json_schemas)",
+        "component": "minecraft:trail",
+        "field": "spawn_offset",
+        "officialVersions": [
+          "1.26.60"
+        ],
+        "vanillaUsage": {}
+      }
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "x-new-component": "minecraft:can_stand_on_brittle_ice",
+  "x-official": "official 1.26.60–1.26.70",
+  "description": "Defines whether a mob can stand on brittle ice without it cracking.",
+  "title": "minecraft:can_stand_on_brittle_ice",
+  "type": "object",
+  "additionalProperties": {},
+  "x-free-form": "the official Mojang schema has a body without properties"
+}
