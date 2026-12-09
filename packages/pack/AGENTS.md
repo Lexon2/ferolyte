@@ -65,8 +65,13 @@ generated from `displayName`. A file may export one builder or an array of build
   unprefixed values are errors). `rideable.onRiderEnterEvent` / `onRiderExitEvent` are event id strings (`'myaddon:seat_exit'`, the event
   runs on the ridden entity); an event object is an error.
 - Server entity `version` 1.26.60+ is parsed strictly by the game: single `seats` / `effects` / sound values are written as lists, a number
-  `transformation.delay` as `{ value }`, a number `jumpDelay` / `curedDiscount` / `timer.time` (from 1.26.50) as `{ min, max }`. Block
-  `version` 1.26.60+ writes a single `collisionBox` as a list.
+  `transformation.delay` as `{ value }`, a number `jumpDelay` / `curedDiscount` / `timer.time` (from 1.26.50) as `{ min, max }`, an
+  `attack.damage` pair as `{ min, max }`. Block `version` 1.26.60+ writes a single `collisionBox` as a list.
+- Block `version` 1.26.70+: `collisionBox` boxes are written as `{ min, max }` corners (x/z 0..16, not -8..8; 1 to 32 boxes), and
+  `destructibleByMining.secondsToDestroy` as `base_time_to_destroy` (same unit). Keep writing `origin` / `size` / `secondsToDestroy`.
+- Raising `version` to 1.26.70 changes game defaults: a server entity's projectile `on_hit.impact_damage` dealt to players by mob-fired
+  projectiles scales with difficulty (`scale_damage_with_difficulty: false` turns it off), and an item's `projectile.minimum_critical_power`
+  defaults to -1 (no critical hits). Both fields are not in the typings yet: write the whole component in `rawComponents`, or keep the older `version`.
 - Identifiers use a namespace: `myaddon:thing`. Never edit generated output in the build folder.
 - Diagnostics name the file and field path: fix the reported field, do not silence them.
 - Reference checks: unknown geometry / animation / render controller / texture / item icon / component group /

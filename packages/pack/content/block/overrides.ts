@@ -1,4 +1,5 @@
 import {
+  ContentDiagnosticContext,
   logContentError,
   logContentWarning,
 } from '@ferolyte/common/content/diagnostics/content-diagnostic';
@@ -9,6 +10,33 @@ import {
   isValidLocalizedString,
 } from '@ferolyte/common/content/localization/localized-string';
 import type { ComponentOverride } from '../generated/runtime';
+
+/** Block format version from which collision boxes are `min` / `max` and mining time is `base_time_to_destroy`. */
+export const MIN_MAX_BOX_FORMAT = '1.26.70';
+const MAX_COLLISION_BOXES = 32;
+
+const isPlainObject = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' && value !== null && !Array.isArray(value);
+
+/** Whether the `format_version` written to the file is `version` or newer. */
+const writtenAtLeast = (ctx: ContentDiagnosticContext | undefined, version: string) =>
+  ctx?.outputVersion !== undefined && isVersionAtLeast(ctx.outputVersion, version);
+
+const isVec3 = (value: unknown): value is [number, number, number] =>
+  Array.isArray(value) && value.length === 3 && value.every((n) => typeof n === 'number');
+
+/** `{ origin, size }` (x/z -8..8, defaults of the old schema) -> `{ min, max }` (x/z 0..16); other shapes as given. */
+const toMinMaxBox = (box: unknown): unknown => {
+  if (!isPlainObject(box) || (box.origin === undefined && box.size === undefined)) {
+    return box;
+  }
+  const origin = isVec3(box.origin) ? box.origin : [-8, 0, -8];
+  const size = isVec3(box.size) ? box.size : [16, 16, 16];
+  const { origin: _origin, size: _size, ...rest } = box;
+  const min = [origin[0] + 8, origin[1], origin[2] + 8];
+
+  return { ...rest, min, max: [min[0] + size[0], min[1] + size[1], min[2] + size[2]] };
+};
 
 /** SDK sugar of block components; everything else is generated from the schemas. */
 export const blockOverrides: Record<string, ComponentOverride> = {
@@ -95,16 +123,47 @@ export const blockOverrides: Record<string, ComponentOverride> = {
   },
   /**
    * Block format 1.26.60 accepts `collision_box` only as a boolean or a list of boxes: a single box is written as a
-   * one-element list there (older formats keep the single box).
+   * one-element list there (older formats keep the single box). From format 1.26.70 a box is `min` / `max` corners
+   * (`origin` / `size` are deprecated): x and z run 0..16 instead of -8..8; the list holds 1 to 32 boxes.
    */
   collisionBox: {
-    pre: (config, ctx) =>
-      typeof config === 'object' &&
-      config !== null &&
-      !Array.isArray(config) &&
-      ctx?.outputVersion !== undefined &&
-      isVersionAtLeast(ctx.outputVersion, '1.26.60')
-        ? [config]
-        : config,
+    build: (config, ctx, generic) => {
+      const listed =
+        isPlainObject(config) && writtenAtLeast(ctx, '1.26.60') ? [config] : config;
+      const out = generic(listed);
+      const boxes = out?.['minecraft:collision_box'];
+      if (out === undefined || !Array.isArray(boxes) || !writtenAtLeast(ctx, MIN_MAX_BOX_FORMAT)) {
+        return out;
+      }
+      if (boxes.length === 0 || boxes.length > MAX_COLLISION_BOXES) {
+        logContentError(
+          ctx,
+          boxes.length === 0
+            ? 'collisionBox is an empty list; Minecraft rejects it: write false for no collision'
+            : `collisionBox has ${boxes.length} boxes; block format ${MIN_MAX_BOX_FORMAT} accepts at most ${MAX_COLLISION_BOXES}`,
+        );
+      }
+
+      return { ...out, 'minecraft:collision_box': boxes.map(toMinMaxBox) };
+    },
+  },
+  /**
+   * Block format 1.26.70 renamed `seconds_to_destroy` to `base_time_to_destroy` (required; same unit: vanilla calcite
+   * writes 0.75, its hardness). The SDK field stays `secondsToDestroy`.
+   */
+  destructibleByMining: {
+    build: (config, ctx, generic) => {
+      const out = generic(config);
+      const mining = out?.['minecraft:destructible_by_mining'];
+      if (out === undefined || !isPlainObject(mining) || !writtenAtLeast(ctx, MIN_MAX_BOX_FORMAT)) {
+        return out;
+      }
+      const { seconds_to_destroy: seconds, ...rest } = mining;
+
+      return {
+        ...out,
+        'minecraft:destructible_by_mining': { base_time_to_destroy: seconds ?? 0, ...rest },
+      };
+    },
   },
 };

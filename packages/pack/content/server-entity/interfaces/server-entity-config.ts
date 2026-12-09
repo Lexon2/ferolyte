@@ -20,7 +20,8 @@ export type ServerEntityVersions =
   | '1.26.30'
   | '1.26.40'
   | '1.26.50'
-  | '1.26.60';
+  | '1.26.60'
+  | '1.26.70';
 
 /**
  * Main configuration interface for Minecraft entities

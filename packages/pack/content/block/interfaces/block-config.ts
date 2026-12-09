@@ -180,7 +180,8 @@ export type BlockVersions =
   | '1.26.30'
   | '1.26.40'
   | '1.26.50'
-  | '1.26.60';
+  | '1.26.60'
+  | '1.26.70';
 
 /**
  * Main interface for block configuration
