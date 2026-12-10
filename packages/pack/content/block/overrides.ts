@@ -1,4 +1,5 @@
 import {
+  ContentDiagnosticContext,
   logContentError,
   logContentWarning,
 } from '@ferolyte/common/content/diagnostics/content-diagnostic';
@@ -9,6 +10,52 @@ import {
   isValidLocalizedString,
 } from '@ferolyte/common/content/localization/localized-string';
 import type { ComponentOverride } from '../generated/runtime';
+
+/** Block format version from which collision boxes are `min` / `max` and mining time is `base_time_to_destroy`. */
+export const MIN_MAX_BOX_FORMAT = '1.26.70';
+const MAX_COLLISION_BOXES = 32;
+
+const isPlainObject = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' && value !== null && !Array.isArray(value);
+
+/** Whether the `format_version` written to the file is `version` or newer. */
+const writtenAtLeast = (ctx: ContentDiagnosticContext | undefined, version: string) =>
+  ctx?.outputVersion !== undefined && isVersionAtLeast(ctx.outputVersion, version);
+
+const isVec3 = (value: unknown): value is [number, number, number] =>
+  Array.isArray(value) && value.length === 3 && value.every((n) => typeof n === 'number');
+
+/** `{ origin, size }` (x/z -8..8, defaults of the old schema) -> `{ min, max }` (x/z 0..16); other shapes as given. */
+const toMinMaxBox = (box: unknown): unknown => {
+  if (!isPlainObject(box) || (box.origin === undefined && box.size === undefined)) {
+    return box;
+  }
+  const origin = isVec3(box.origin) ? box.origin : [-8, 0, -8];
+  const size = isVec3(box.size) ? box.size : [16, 16, 16];
+  const { origin: _origin, size: _size, ...rest } = box;
+  const min = [origin[0] + 8, origin[1], origin[2] + 8];
+
+  return { ...rest, min, max: [min[0] + size[0], min[1] + size[1], min[2] + size[2]] };
+};
+
+/**
+ * `{ min, max }` (x/z 0..16, defaults of format 1.26.70: [0, 0, 0] / [16, 16, 16]) -> `{ origin, size }` (x/z -8..8)
+ * for block formats before 1.26.70; other shapes as given.
+ */
+const toOriginSizeBox = (box: unknown): unknown => {
+  if (!isPlainObject(box) || (box.min === undefined && box.max === undefined)) {
+    return box;
+  }
+  const min = isVec3(box.min) ? box.min : [0, 0, 0];
+  const max = isVec3(box.max) ? box.max : [16, 16, 16];
+  const { min: _min, max: _max, ...rest } = box;
+
+  return {
+    ...rest,
+    origin: [min[0] - 8, min[1], min[2] - 8],
+    size: [max[0] - min[0], max[1] - min[1], max[2] - min[2]],
+  };
+};
 
 /** SDK sugar of block components; everything else is generated from the schemas. */
 export const blockOverrides: Record<string, ComponentOverride> = {
@@ -95,16 +142,75 @@ export const blockOverrides: Record<string, ComponentOverride> = {
   },
   /**
    * Block format 1.26.60 accepts `collision_box` only as a boolean or a list of boxes: a single box is written as a
-   * one-element list there (older formats keep the single box).
+   * one-element list there (older formats keep the single box). From format 1.26.70 a box is `min` / `max` corners
+   * (`origin` / `size` are deprecated): x and z run 0..16 instead of -8..8; the list holds 1 to 32 boxes. Boxes are
+   * written in the corner form of the written format, whichever form the config uses; a collision shape id (string)
+   * needs format 1.26.70.
    */
   collisionBox: {
-    pre: (config, ctx) =>
-      typeof config === 'object' &&
-      config !== null &&
-      !Array.isArray(config) &&
-      ctx?.outputVersion !== undefined &&
-      isVersionAtLeast(ctx.outputVersion, '1.26.60')
-        ? [config]
-        : config,
+    build: (config, ctx, generic) => {
+      const listed =
+        isPlainObject(config) && writtenAtLeast(ctx, '1.26.60') ? [config] : config;
+      const out = generic(listed);
+      const value = out?.['minecraft:collision_box'];
+      if (out === undefined || typeof value === 'boolean' || value === undefined) {
+        return out;
+      }
+      const minMax = writtenAtLeast(ctx, MIN_MAX_BOX_FORMAT);
+      if (typeof value === 'string') {
+        if (!minMax) {
+          logContentError(
+            ctx,
+            `collisionBox "${value}" is a collision shape id: block format ${MIN_MAX_BOX_FORMAT} or newer only (set version: '${MIN_MAX_BOX_FORMAT}')`,
+          );
+        }
+
+        return out;
+      }
+      const boxes = Array.isArray(value) ? value : [value];
+      if (!minMax) {
+        return {
+          ...out,
+          'minecraft:collision_box': Array.isArray(value)
+            ? value.map(toOriginSizeBox)
+            : toOriginSizeBox(value),
+        };
+      }
+      if (boxes.length === 0 || boxes.length > MAX_COLLISION_BOXES) {
+        logContentError(
+          ctx,
+          boxes.length === 0
+            ? 'collisionBox is an empty list; Minecraft rejects it: write false for no collision'
+            : `collisionBox has ${boxes.length} boxes; block format ${MIN_MAX_BOX_FORMAT} accepts at most ${MAX_COLLISION_BOXES}`,
+        );
+      }
+
+      return { ...out, 'minecraft:collision_box': boxes.map(toMinMaxBox) };
+    },
+  },
+  /**
+   * Block format 1.26.70 renamed `seconds_to_destroy` to `base_time_to_destroy` (required; same unit: vanilla calcite
+   * writes 0.75, its hardness). `secondsToDestroy` and `baseTimeToDestroy` are the same value: it is written under the
+   * name of the written format (`base_time_to_destroy`, 0 when omitted, from 1.26.70; `seconds_to_destroy` before).
+   */
+  destructibleByMining: {
+    build: (config, ctx, generic) => {
+      if (!isPlainObject(config)) {
+        return generic(config);
+      }
+      const { secondsToDestroy: seconds, baseTimeToDestroy: base, ...rest } = config;
+      if (seconds !== undefined && base !== undefined) {
+        logContentError(
+          ctx,
+          'destructibleByMining sets both secondsToDestroy and baseTimeToDestroy (one value, old and new name): write one',
+        );
+      }
+      const time = base ?? seconds;
+      if (writtenAtLeast(ctx, MIN_MAX_BOX_FORMAT)) {
+        return generic({ ...rest, baseTimeToDestroy: time ?? 0 });
+      }
+
+      return generic(time === undefined ? rest : { ...rest, secondsToDestroy: time });
+    },
   },
 };

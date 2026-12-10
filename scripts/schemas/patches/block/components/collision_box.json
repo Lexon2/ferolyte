@@ -1,0 +1,14 @@
+{
+  "description": "Defines the area of the block that collides with entities. If set to true, default values are used. If set to false, the block's collision with entities is disabled. If this component is omitted, default values are used. Block format 1.26.70 also takes a collision shape identifier (VoxelShape experiment).",
+  "oneOf": {
+    "$append": [
+      {
+        "title": "Collision Shape",
+        "description": "Collision shape identifier: `minecraft:empty`, `minecraft:unit_cube` or a voxel shape (`minecraft:voxel_shape`, BP `shapes/`) of another namespace. Block format 1.26.70 or newer and the VoxelShape experiment; ferolyte reports an error for older formats.",
+        "type": "string",
+        "maxLength": 256,
+        "pattern": "^(?:minecraft:empty|minecraft:unit_cube|(?!minecraft:)[A-Za-z0-9].*[A-Za-z0-9])$"
+      }
+    ]
+  }
+}

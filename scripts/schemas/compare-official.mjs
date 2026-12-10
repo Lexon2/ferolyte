@@ -14,7 +14,7 @@ const OFFICIAL = path.join(ROOT, '.cache/bedrock-samples/metadata/json_schemas/s
 const GENERATED = path.join(ROOT, 'packages/pack/content/generated');
 const REPORT = path.join(ROOT, 'docs/roadmap/official-schemas-report.md');
 const versionArg = process.argv.indexOf('--version');
-const VERSION = versionArg > 0 ? process.argv[versionArg + 1] : '1.26.60';
+const VERSION = versionArg > 0 ? process.argv[versionArg + 1] : '1.26.70';
 
 if (!existsSync(OFFICIAL)) {
   console.error('Official schemas missing: run `node scripts/schemas/fetch-samples.mjs` first');
@@ -53,12 +53,12 @@ const areas = [
   },
   {
     name: 'item',
-    index: path.join(OFFICIAL, 'item', '1.26.50', 'Item Components.json'),
+    index: path.join(OFFICIAL, 'item', '1.26.70', 'Item Components.json'),
     generated: ['item/registry.ts', 'item/key-maps.ts'],
   },
   {
     name: 'block',
-    index: path.join(OFFICIAL, 'block_components', '1.26.60', 'Block Components.json'),
+    index: path.join(OFFICIAL, 'block_components', '1.26.70', 'Block Components.json'),
     generated: ['block/registry.ts', 'block/key-maps.ts'],
   },
 ];
@@ -78,7 +78,7 @@ const readGenerated = ([registryFile, mapFile]) => {
 };
 
 const lines = ['# Official Mojang schemas vs generated SDK', ''];
-lines.push(`Official source: \`Mojang/bedrock-samples\` \`metadata/json_schemas/server\` (entity index ${VERSION}, item 1.26.30, block 1.26.20).`, '');
+lines.push(`Official source: \`Mojang/bedrock-samples\` \`metadata/json_schemas/server\` (entity index ${VERSION}, item 1.26.70, block 1.26.70).`, '');
 const summary = [];
 
 for (const area of areas) {

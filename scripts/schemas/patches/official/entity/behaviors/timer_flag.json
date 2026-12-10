@@ -1,0 +1,10 @@
+{
+  "properties": {
+    "trigger_on_end_when_interrupted": {
+      "default": true,
+      "description": "Whether the 'on_end' events run when another goal interrupts this goal before its duration elapses.",
+      "type": "boolean",
+      "x-since": "1.26.0"
+    }
+  }
+}

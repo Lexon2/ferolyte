@@ -5,7 +5,7 @@ import type { EntityFilters } from '../../server-entity/interfaces/filters';
 import type { PartialEntityEventTrigger } from '../../server-entity/interfaces/trigger';
 import type { MinMaxRange } from '../../server-entity/types/min-max-range';
 import type { LooseString } from '@ferolyte/common/types/core/loose-string';
-import type { Enum0be45f, Enumaa63c5, Enume6d665, Enum5b7b76, Enum3db897, Enum67180d } from './shared';
+import type { Enum0be45f, Enumaa63c5, Enume6d665, Enum5b7b76, Enume60e78, Enum67180d } from './shared';
 
 /**
  * Filter test used by vanilla but missing from the Blockception schemas.
@@ -589,7 +589,7 @@ export interface HasMobEffectFilter {
    * The specified mob effect.
    * @minecraft value
    */
-  value: Enum3db897;
+  value: Enume60e78;
 }
 
 /**

@@ -16,6 +16,9 @@ export const keyMaps: Record<string, KeyMapNode> = {
       ],
       "title": [
        "title"
+      ],
+      "showUiOnInteraction": [
+       "show_ui_on_interaction"
       ]
      }
     }
@@ -168,6 +171,9 @@ export const keyMaps: Record<string, KeyMapNode> = {
      },
      "r": 1
     }
+   ],
+   "baseTimeToDestroy": [
+    "base_time_to_destroy"
    ]
   }
  },
@@ -432,6 +438,9 @@ export const keyMaps: Record<string, KeyMapNode> = {
     }
    ]
   }
+ },
+ "component:jukeboxPlaylistSource": {
+  "a": {}
  },
  "component:leashable": {
   "p": {

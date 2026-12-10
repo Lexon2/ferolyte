@@ -10,11 +10,11 @@ export interface MinecraftPackageVersions {
   debugUtilities: string;
 }
 
-/** Used when `npm view` fails (offline): the stable script modules of Minecraft 1.26.60. */
+/** Used when `npm view` fails (offline): the stable script modules of Minecraft 1.26.70. */
 export const FALLBACK_VERSIONS: MinecraftPackageVersions = {
-  server: '2.11.0',
-  serverUi: '2.3.0',
-  vanillaData: '1.26.60',
+  server: '2.12.0',
+  serverUi: '2.4.0',
+  vanillaData: '1.26.70',
   debugUtilities: '1.0.0-beta',
 };
 

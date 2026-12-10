@@ -36,6 +36,7 @@ export const blockComponentRegistry: Record<string, GeneratedEntry> = {
   geometry: entry('minecraft:geometry', 'geometry', 'component', false, false, undefined, undefined),
   instrumentSound: entry('minecraft:instrument_sound', 'instrumentSound', 'component', false, false, undefined, undefined),
   itemVisual: entry('minecraft:item_visual', 'itemVisual', 'component', false, false, undefined, undefined),
+  jukeboxPlaylistSource: entry('minecraft:jukebox_playlist_source', 'jukeboxPlaylistSource', 'component', false, false, undefined, "the official Mojang schema has a body without properties"),
   leashable: entry('minecraft:leashable', 'leashable', 'component', false, false, undefined, undefined),
   lightDampening: entry('minecraft:light_dampening', 'lightDampening', 'component', false, false, undefined, undefined),
   lightEmission: entry('minecraft:light_emission', 'lightEmission', 'component', false, false, undefined, undefined),

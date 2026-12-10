@@ -1,0 +1,10 @@
+{
+  "$set": {
+    "/oneOf/1/properties/base_time_to_destroy": {
+      "title": "Base Time To Destroy",
+      "description": "Block format 1.26.70 name of `seconds_to_destroy`, with the same unit (vanilla calcite writes 0.75, its hardness; the schema text says \"ticks\"). ferolyte writes `secondsToDestroy` / `baseTimeToDestroy` under the name of the written format version: `base_time_to_destroy` from 1.26.70 (required there, 0 when omitted), `seconds_to_destroy` before.",
+      "type": "number"
+    },
+    "/oneOf/1/properties/seconds_to_destroy/description": "Sets the number of seconds it takes to destroy the block with base equipment. Greater numbers result in greater mining times. Block format 1.26.70 renamed it `base_time_to_destroy` (same unit): ferolyte writes it under that name there."
+  }
+}

@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const REPO = 'https://github.com/Mojang/bedrock-samples';
-const COMMIT = '15701fa9c13923f12662984c32c124327e40e3d3';
+const COMMIT = '8f675ac1018d3c170a8cc1027421275c7867ad2b';
 const PATHS = [
   'behavior_pack/entities',
   'behavior_pack/items',

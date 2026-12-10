@@ -19,7 +19,7 @@ export interface BlockEntityComponent {
    */
   dynamicProperties?: boolean;
   /**
-   * [EXPERIMENTAL] Adds a container to this block.
+   * Adds a container to this block (stable from game 1.26.70; block format 1.26.20 or newer).
    * @minecraft container
    */
   container?: {
@@ -34,6 +34,12 @@ export interface BlockEntityComponent {
      * @minecraft title
      */
     title?: string;
+    /**
+     * Determines whether interacting with this block opens its container UI. When false, normal block interaction events (`onPlayerInteract`) can run instead. Game 1.26.70.
+     * @default true
+     * @minecraft show_ui_on_interaction
+     */
+    showUiOnInteraction?: boolean;
   };
   /**
    * [EXPERIMENTAL] Stores serialized entities in this block via scripting.
@@ -63,7 +69,7 @@ export interface ChestObstructionComponent {
 }
 
 /**
- * This component can be specified as a Boolean. If this component is omitted, the default value for this component is true, which will give your block the default values for its parameters (a collision box the size/shape of a regular block).
+ * Defines the area of the block that collides with entities. If set to true, default values are used. If set to false, the block's collision with entities is disabled. If this component is omitted, default values are used. Block format 1.26.70 also takes a collision shape identifier (VoxelShape experiment).
  * @minecraft minecraft:collision_box
  */
 export type CollisionBoxComponent = boolean | {
@@ -110,7 +116,7 @@ export type CollisionBoxComponent = boolean | {
    * @minecraft max
    */
   max: [number, number, number];
-})[];
+})[] | string;
 
 /**
  * Allows custom blocks to define whether other blocks with connection behavior - such as fences, walls, bars, and glass panes - can try to create a connection.
@@ -172,7 +178,7 @@ export type DestructibleByExplosionComponent = boolean | {
  */
 export type DestructibleByMiningComponent = boolean | {
   /**
-   * Sets the number of seconds it takes to destroy the block with base equipment. Greater numbers result in greater mining times.
+   * Sets the number of seconds it takes to destroy the block with base equipment. Greater numbers result in greater mining times. Block format 1.26.70 renamed it `base_time_to_destroy` (same unit): ferolyte writes it under that name there.
    * @default 0
    * @minecraft seconds_to_destroy
    */
@@ -196,6 +202,11 @@ export type DestructibleByMiningComponent = boolean | {
      */
     destroySpeed: number;
   })[];
+  /**
+   * Block format 1.26.70 name of `seconds_to_destroy`, with the same unit (vanilla calcite writes 0.75, its hardness; the schema text says "ticks"). ferolyte writes `secondsToDestroy` / `baseTimeToDestroy` under the name of the written format version: `base_time_to_destroy` from 1.26.70 (required there, 0 when omitted), `seconds_to_destroy` before.
+   * @minecraft base_time_to_destroy
+   */
+  baseTimeToDestroy?: number;
 };
 
 /**
@@ -566,6 +577,13 @@ export interface ItemVisualComponent {
     tintMethod?: "none" | "default_foliage" | "birch_foliage" | "evergreen_foliage" | "dry_foliage" | "grass" | "water";
   }>;
 }
+
+/**
+ * Allows a jukebox directly below this block to use its existing container as a playlist source. This component is an empty object. It does not create a container and has no effect without one. Requires format_version 1.26.70 or later and the Upcoming Creator Features experiment. To enable it conditionally, define it only in the relevant permutations; omitting it from a permutation does not remove it from the base components.
+ * Free-form component (the official Mojang schema has a body without properties): keys are written as is.
+ * @minecraft minecraft:jukebox_playlist_source
+ */
+export type JukeboxPlaylistSourceComponent = Record<string, unknown>;
 
 /**
  * Allows custom blocks to receive a lead attachment, including an offset field to change the position of the leash knot.
@@ -1183,6 +1201,8 @@ export interface GeneratedBlockComponents {
   instrumentSound?: InstrumentSoundComponent;
   /** @minecraft minecraft:item_visual */
   itemVisual?: ItemVisualComponent;
+  /** @minecraft minecraft:jukebox_playlist_source */
+  jukeboxPlaylistSource?: JukeboxPlaylistSourceComponent;
   /** @minecraft minecraft:leashable */
   leashable?: LeashableComponent;
   /** @minecraft minecraft:light_dampening */

@@ -21,12 +21,12 @@
     },
     "sound_delay_max": {
       "x-deprecated": {
-        "reason": "not in the official Mojang schemas (1.21.80–1.26.60); no proof that the game rejects it."
+        "reason": "not in the official Mojang schemas (1.21.80–1.26.70); no proof that the game rejects it."
       }
     },
     "sound_delay_min": {
       "x-deprecated": {
-        "reason": "not in the official Mojang schemas (1.21.80–1.26.60); no proof that the game rejects it."
+        "reason": "not in the official Mojang schemas (1.21.80–1.26.70); no proof that the game rejects it."
       }
     }
   }

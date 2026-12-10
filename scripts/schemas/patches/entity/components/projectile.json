@@ -44,6 +44,21 @@
               }
             }
           ]
+        },
+        "impact_damage": {
+          "properties": {
+            "scale_damage_with_difficulty": {
+              "type": "boolean",
+              "default": true,
+              "x-since": "1.26.70",
+              "description": "If `true`, scales impact damage with the world's difficulty. Format 1.26.70: damage dealt to players by mob-fired projectiles scales with difficulty unless this is `false` (older formats do not scale it)."
+            },
+            "death_message_override": {
+              "type": "string",
+              "x-since": "1.26.70",
+              "description": "A localization key to use as the death message when the impact damage kills an entity (`%1$s` victim, `%2$s` owner). If omitted, the default death message for projectiles is used."
+            }
+          }
         }
       }
     }

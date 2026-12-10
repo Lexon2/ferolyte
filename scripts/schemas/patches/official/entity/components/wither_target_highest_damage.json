@@ -1,6 +1,6 @@
 {
   "x-new-component": "minecraft:wither_target_highest_damage",
-  "x-official": "official 1.21.80–1.26.60",
+  "x-official": "official 1.21.80–1.26.70",
   "description": "Allows the wither to focus its attacks on whichever mob has dealt the most damage to it.",
   "properties": {
     "control_flags": {
